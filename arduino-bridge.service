@@ -1,0 +1,19 @@
+[Unit]
+Description=Arduino Serial Bridge (SQLite + MQTT)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/opt/arduino-bridge
+ExecStart=/opt/arduino-bridge/arduino_bridge
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=arduino-bridge
+
+[Install]
+WantedBy=multi-user.target
